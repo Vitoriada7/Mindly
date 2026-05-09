@@ -1,0 +1,67 @@
+<main class="page">
+  <header class="page__header">
+    <div>
+      <p class="page__eyebrow">Mindly</p>
+      <h1>Diario de voz emocional</h1>
+    </div>
+  </header>
+
+  <section class="workspace">
+    <div class="workspace__primary">
+      <app-audio-recorder (audioReady)="processAudio($event)" />
+
+      @if (isUploading()) {
+        <div class="processing">
+          <mat-spinner diameter="28"></mat-spinner>
+          <span>Processando audio com IA</span>
+        </div>
+      }
+
+      @if (error()) {
+        <p class="error">{{ error() }}</p>
+      }
+
+      @if (latestEntry(); as entry) {
+        <mat-card class="result" appearance="outlined">
+          <mat-card-header>
+            <mat-card-title>Resultado da analise</mat-card-title>
+            <mat-card-subtitle>{{ entry.createdAt | date: 'dd/MM/yyyy HH:mm' }}</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <p class="result__transcription">{{ entry.transcription }}</p>
+            <mat-divider></mat-divider>
+            <div class="result__metrics">
+              <mat-chip-set aria-label="Metricas emocionais">
+                <mat-chip>{{ entry.emotion }}</mat-chip>
+                <mat-chip>{{ entry.sentiment }}</mat-chip>
+                <mat-chip>{{ entry.confidence | percent: '1.0-0' }}</mat-chip>
+                <mat-chip>{{ entry.provider }}</mat-chip>
+              </mat-chip-set>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+
+    <aside class="history">
+      <div class="history__header">
+        <mat-icon>history</mat-icon>
+        <h2>Historico temporario</h2>
+      </div>
+
+      @if (history().length === 0) {
+        <p class="history__empty">Nenhuma entrada processada nesta sessao.</p>
+      } @else {
+        <div class="history__list">
+          @for (entry of history(); track entry.id) {
+            <article class="history__item">
+              <time>{{ entry.createdAt | date: 'dd/MM HH:mm' }}</time>
+              <p>{{ entry.transcription }}</p>
+              <span>{{ entry.emotion }} · {{ entry.confidence | percent: '1.0-0' }}</span>
+            </article>
+          }
+        </div>
+      }
+    </aside>
+  </section>
+</main>

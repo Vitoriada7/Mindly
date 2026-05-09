@@ -1,0 +1,28 @@
+<section class="recorder">
+  <div class="recorder__status">
+    <span class="recorder__dot" [class.recorder__dot--active]="isRecording()"></span>
+    <span>{{ isRecording() ? 'Gravando diario de voz' : 'Pronto para gravar' }}</span>
+  </div>
+
+  @if (isRecording()) {
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  }
+
+  <div class="recorder__actions">
+    @if (!isRecording()) {
+      <button mat-flat-button color="primary" type="button" (click)="startRecording()">
+        <mat-icon>mic</mat-icon>
+        Gravar
+      </button>
+    } @else {
+      <button mat-flat-button color="warn" type="button" (click)="stopRecording()">
+        <mat-icon>stop</mat-icon>
+        Finalizar
+      </button>
+    }
+  </div>
+
+  @if (error()) {
+    <p class="recorder__error">{{ error() }}</p>
+  }
+</section>

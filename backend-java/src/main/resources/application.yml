@@ -1,0 +1,18 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: mindly-backend-java
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 25MB
+
+mindly:
+  cors:
+    allowed-origins:
+      - http://localhost:4200
+  ai-service:
+    base-url: http://127.0.0.1:8001
+    analyze-path: /analyze-audio
